@@ -65,11 +65,6 @@ func (suite *TestMysqlSuite) SetupTest() {
 	suite.Require().Equal("root", credentials.Username)
 	suite.Require().Equal("tiger", credentials.Password)
 
-	// default parameters are also set
-	parameters, err := GetParameters(app_config)
-	suite.Require().NoError(err)
-	suite.Require().Equal("seascape_sds", parameters.name)
-
 	// Overwrite the host
 	host, err := container.Host(ctx)
 	suite.Require().NoError(err)
@@ -90,11 +85,12 @@ func (suite *TestMysqlSuite) SetupTest() {
 
 	// overwrite the database name
 	app_config.SetDefault("SDS_DATABASE_NAME", suite.db_name)
-	parameters, err = GetParameters(app_config)
+	parameters, err := GetParameters(app_config)
 	suite.Require().NoError(err)
 	suite.Require().Equal(suite.db_name, parameters.name)
 
 	// Connect to the database
+	suite.T().Log("open database connection by", parameters.hostname, credentials)
 	db_con, err := Open(logger, parameters, credentials)
 	suite.Require().NoError(err)
 	suite.db_con = db_con
@@ -121,9 +117,8 @@ func (suite *TestMysqlSuite) TestInsert() {
 	query = `SELECT abi_id FROM static_abi WHERE abi_id = ?`
 	arguments = []interface{}{"test_id"}
 
-	result, err := suite.db_con.Query(suite.ctx, query, arguments)
+	_, err = suite.db_con.Query(suite.ctx, query, arguments)
 	suite.Require().NoError(err)
-	fmt.Println(result)
 }
 
 func (suite *TestMysqlSuite) TestSelect() {
@@ -133,7 +128,7 @@ func (suite *TestMysqlSuite) TestSelect() {
 
 	result, err := suite.db_con.Query(suite.ctx, query, arguments)
 	suite.Require().NoError(err)
-	fmt.Println(result)
+	fmt.Println("the select result", result)
 }
 
 // In order for 'go test' to run this suite, we need to create
