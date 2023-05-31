@@ -1,0 +1,62 @@
+{
+    "general": {
+        "maxProcs": 4,
+        "workerPoolSize": 10,
+        "rpcport": 42556
+    },
+    "frontends" : [
+        {
+            "name" : "Sui Testnet",
+            "host" : "127.0.0.1",
+            "port" : 8088,
+            "route" : "/",
+            "timeout" : 5000,
+            
+            "backends" : [
+                {
+                    "name" : "Block Vision",
+                    "address" : "https://sui-testnet-endpoint.blockvision.org",
+                    "heartbeat" : "https://sui-testnet-endpoint.blockvision.org",
+                    "inactiveAfter" : 3,
+                    "heartbeatTime" : 5000,
+                    "retryTime" : 5000
+                },{
+                    "name" : "Bartestnet",
+                    "address" : "https://sui-testnet-rpc.bartestnet.com",
+                    "heartbeat" : "https://sui-testnet-rpc.bartestnet.com",
+                    "inactiveAfter" : 3,
+                    "heartbeatTime" : 5000,
+                    "retryTime" : 5000
+                },{
+                    "name" : "nodeinfra",
+                    "address" : "https://sui-testnet.nodeinfra.com",
+                    "heartbeat" : "https://sui-testnet.nodeinfra.com",
+                    "inactiveAfter" : 3,
+                    "heartbeatTime" : 5000,
+                    "retryTime" : 5000
+                },{
+                    "name" : "Quantnode",
+                    "address" : "https://sui-testnet-fullnode.quantnode.tech",
+                    "heartbeat" : "https://sui-testnet-fullnode.quantnode.tech",
+                    "inactiveAfter" : 3,
+                    "heartbeatTime" : 5000,
+                    "retryTime" : 5000
+                },                {
+                    "name" : "cosmostation",
+                    "address" : "https://sui-testnet-us-2.cosmostation.io",
+                    "heartbeat" : "https://sui-testnet-us-2.cosmostation.io",
+                    "inactiveAfter" : 3,
+                    "heartbeatTime" : 5000,
+                    "retryTime" : 5000
+                },{
+                    "name" : "Sui (Official)",
+                    "address" : "https://fullnode.testnet.sui.io",
+                    "heartbeat" : "https://fullnode.testnet.sui.io",
+                    "inactiveAfter" : 3,
+                    "heartbeatTime" : 5000,
+                    "retryTime" : 5000
+                }
+            ]
+        }
+    ]
+}

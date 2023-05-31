@@ -1,11 +1,12 @@
 {
     "general": {
         "maxProcs": 4,
-        "workerPoolSize": 10
+        "workerPoolSize": 10,
+        "rpcport": 42555
     },
     "frontends" : [
         {
-            "name" : "SuiMainnet",
+            "name" : "Sui Mainnet",
             "host" : "127.0.0.1",
             "port" : 8089,
             "route" : "/",
