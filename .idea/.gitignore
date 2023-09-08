@@ -6,3 +6,6 @@
 # Datasource local storage ignored files
 /dataSources/
 /dataSources.local.xml
+/backend/vendor
+/frontend/vendor
+/frontend/node_modules
