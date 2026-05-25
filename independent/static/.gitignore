@@ -3,4 +3,5 @@ bin/cache*
 bin
 _db/mysql
 _vault/file
+_vault/tokens
 .idea
