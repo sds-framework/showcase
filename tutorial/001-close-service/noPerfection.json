@@ -1,0 +1,31 @@
+{
+  "services": [
+    {
+      "handlers": [
+        {
+          "category": "main",
+          "endpoint": {
+            "id": "localhost",
+            "port": 8000
+          },
+          "type": "Replier"
+        },
+        {
+          "category": "manager",
+          "endpoint": {
+            "id": "localhost",
+            "port": 8001
+          },
+          "type": "SyncReplier"
+        }
+      ],
+      "module-url": "pkg:golang/github.com/noPerfection/showcase/tutorial/001-close-service#/cmd/service?main=true\u0026root=/home/medet/noPerfection/showcase/tutorial/001-close-service",
+      "name": "main",
+      "parameters": {
+        "manager-secret-key": "*pkg:os/env?var=TUTORIAL_SECRET_KEY\u0026LoadAnyEnv=true",
+        "public-key": "3HxrZZ-Qr@4B6kl=Hr\u003c$q/yD[T{6QY9sH+V+xbM-"
+      },
+      "type": "Independent"
+    }
+  ]
+}

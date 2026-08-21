@@ -1,0 +1,22 @@
+{
+  "services": [
+    {
+      "handlers": [
+        {
+          "category": "main",
+          "endpoint": {
+            "id": "localhost",
+            "port": 8000
+          },
+          "type": "Replier"
+        }
+      ],
+      "module-url": "pkg:golang/github.com/noPerfection/showcase/tutorial/002-hardcoded-topology#/cmd/service?main=true\u0026root=/home/medet/noPerfection/showcase/tutorial/002-hardcoded-topology",
+      "name": "hardcoded-topology",
+      "parameters": {
+        "public-key": "czErl\u003cqhxm(nf1eEw9zlY-q?(j#$.O{4LTBKG?!R"
+      },
+      "type": "Independent"
+    }
+  ]
+}

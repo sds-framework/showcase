@@ -1,0 +1,22 @@
+{
+  "services": [
+    {
+      "handlers": [
+        {
+          "category": "main",
+          "endpoint": {
+            "id": "localhost",
+            "port": 8000
+          },
+          "type": "Replier"
+        }
+      ],
+      "module-url": "pkg:golang/github.com/noPerfection/showcase/tutorial/000-hello-world#/cmd/service?main=true\u0026root=/home/medet/noPerfection/showcase/tutorial/000-hello-world",
+      "name": "main",
+      "parameters": {
+        "public-key": "3aM/J0Ne]$\u0026b:iY{J(lS2kSf-Z6NvVdq+}@+lx1@"
+      },
+      "type": "Independent"
+    }
+  ]
+}

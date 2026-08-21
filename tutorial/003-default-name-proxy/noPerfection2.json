@@ -1,0 +1,70 @@
+{
+  "services": [
+    {
+      "handlers": [
+        {
+          "category": "main",
+          "endpoint": {
+            "id": "localhost",
+            "port": 8001
+          },
+          "forward": {
+            "hello": "pkg:json/.#noPerfection.json?var=services[name:hello-world]\u0026category=main"
+          },
+          "outbounds": [
+            "pkg:json/.#noPerfection.json?var=services[name:hello-world]\u0026category=main"
+          ],
+          "routes": [
+            "hello"
+          ],
+          "type": "SyncReplier"
+        },
+        {
+          "category": "manager",
+          "endpoint": {
+            "id": "localhost",
+            "port": 8002
+          },
+          "type": "SyncReplier"
+        }
+      ],
+      "module-url": "pkg:golang/github.com/noPerfection/showcase/tutorial/003-default-name-proxy#cmd/proxy",
+      "name": "default-name-proxy",
+      "parameters": {
+        "allowed": {
+          "manager": {
+            "pkg:json/.#noPerfection.json?var=services[name:hello-world]\u0026category=manager": "*pkg:json/.#noPerfection.json?var=services[name:hello-world].parameters.public-key"
+          }
+        },
+        "public-key": "VC*[c%m\u003ean/D7a71P6eGyMbyCAP=nRZ*tDm805B("
+      },
+      "type": "Proxy"
+    },
+    {
+      "handlers": [
+        {
+          "category": "main",
+          "command-deps": [
+            {
+              "name": "hello",
+              "proxies": [
+                "pkg:$?var=services[name:default-name-proxy]"
+              ]
+            }
+          ],
+          "endpoint": {
+            "id": "localhost",
+            "port": 8000
+          },
+          "type": "Replier"
+        }
+      ],
+      "module-url": "pkg:golang/github.com/noPerfection/showcase/tutorial/003-default-name-proxy#/cmd/service?main=true\u0026root=/home/medet/noPerfection/showcase/tutorial/003-default-name-proxy",
+      "name": "hello-world",
+      "parameters": {
+        "public-key": ".QeDcp[v9{dWocJ({2T7M^MZkMxuySkmBVHG\u003c/V."
+      },
+      "type": "Independent"
+    }
+  ]
+}

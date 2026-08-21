@@ -1,0 +1,101 @@
+{
+  "services": [
+    {
+      "handlers": [
+        {
+          "category": "main",
+          "endpoint": {
+            "id": "localhost",
+            "port": 8001
+          },
+          "outbounds": null,
+          "routes": [
+            "hello"
+          ],
+          "type": "SyncReplier"
+        },
+        {
+          "category": "manager",
+          "endpoint": {
+            "id": "localhost",
+            "port": 8002
+          },
+          "type": "SyncReplier"
+        }
+      ],
+      "module-url": "pkg:golang/github.com/noPerfection/showcase/tutorial/003-default-name-proxy#cmd/proxy",
+      "name": "default-name-proxy",
+      "parameters": {
+        "allowed": {
+          "manager": {
+            "pkg:json/.#noPerfection.json?var=services[name:hello-world]\u0026category=manager": "*pkg:json/.#noPerfection.json?var=services[name:hello-world].parameters.public-key\u0026category=manager"
+          }
+        },
+        "public-key": "onF]\u003eTNgN*qhIJoGF{+PJ\u003c2#\u0026ek{X[\u003ezbosOOxhZ"
+      },
+      "type": "Proxy"
+    },
+    {
+      "handlers": [
+        {
+          "category": "main",
+          "command-deps": [
+            {
+              "name": "hello",
+              "proxies": [
+                "pkg:$?var=services[name:default-name-proxy]"
+              ]
+            }
+          ],
+          "endpoint": {
+            "id": "localhost",
+            "port": 8000
+          },
+          "type": "Replier"
+        }
+      ],
+      "module-url": "pkg:golang/github.com/noPerfection/showcase/tutorial/003-default-name-proxy#/cmd/service?main=true\u0026root=/home/medet/noPerfection/showcase/tutorial/003-default-name-proxy",
+      "name": "hello-world",
+      "parameters": {
+        "manager-secret-key": "*pkg:os/env?var=MANAGER_SECRET_KEY\u0026LoadAnyEnv=true",
+        "public-key": "h:)2a3#7e#wqyF\u003e0v5jJ%a?ztr$EI)Q53Hzp\u003e8ar"
+      },
+      "type": "Independent"
+    },
+    {
+      "handlers": [
+        {
+          "category": "manager",
+          "endpoint": {
+            "id": "ai_manager",
+            "port": 0
+          },
+          "type": "SyncReplier"
+        },
+        {
+          "category": "main",
+          "endpoint": {
+            "id": "ai",
+            "port": 0
+          },
+          "inbounds": [],
+          "type": "Replier"
+        }
+      ],
+      "module-url": "pkg:golang/github.com/noPerfection/service",
+      "name": "ai",
+      "parameters": {
+        "allowed": {
+          "manager": {
+            "pkg:json/.#noPerfection.json?var=services[name:hello-world]\u0026category=manager": "*pkg:json/.#noPerfection.json?var=services[name:hello-world].parameters.public-key"
+          }
+        },
+        "api-key": "*pkg:os/env?var=ANTHROPIC_API_KEY\u0026LoadAnyEnv=true",
+        "manager-secret-key": "*pkg:os/env?var=AI_SECRET_KEY\u0026LoadAnyEnv=true",
+        "model": "claude-haiku-4-5-20251001",
+        "public-key": "YrJv/C3o=$0$UDZrUs?Qxx$%oP[V{C5@8}yN2QLY"
+      },
+      "type": "Extension"
+    }
+  ]
+}
